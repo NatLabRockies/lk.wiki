@@ -2,7 +2,7 @@ The lk scripting language was developed by Aron Dobos at NREL.  It is an open so
 
 # Software architecture
 
-The language contains a lexicographical tokenizer to take a set of input instructions and break them into chunks recognizable to the compiler.  The parser sets up a recursive descent tree, and then the code is either evaluated directly or assembly instructions are generated for the lk virtual machine.  The available to lk is very similar to the [C-programming language](https://www.amazon.com/Programming-Language-Brian-W-Kernighan/dp/0131103628/ref=sr_1_1?ie=UTF8&amp;qid=1489434583&amp;sr=8-1&amp;keywords=the+c+programming+language) (see library at end of this reference).
+The language contains a lexicographical tokenizer to take a set of input instructions and break them into chunks recognizable to the compiler.  The parser sets up a recursive descent tree, and then the code is either evaluated directly or assembly instructions are generated for the lk virtual machine.  The available to lk is very similar to the C programming language.
 
 ## Parser
 
