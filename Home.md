@@ -2,3 +2,4 @@ The lk scripting language was developed by Aron Dobos at NREL.  It is an open so
 
 # Software architecture
 
+[Software Architecture](https://github.com/NREL/lk/wiki/Software-Architecture)
