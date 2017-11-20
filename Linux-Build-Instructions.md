@@ -1,3 +1,4 @@
+## Platform requirements
 The open source and NREL release-build platform is CentOS 7 and has been built on Ubuntu 16.04, Fedora 25 and Mint 18.2. The minimum gcc version supported is 4.8.5 and the minimum libc support is 2.17. The gcc and libc versions can be found by:
 ```
 gcc --version   
@@ -11,7 +12,7 @@ sudo apt-get install git
 sudo apt-get install g++
 ```
 
-## Clone the code repository
+## 1. Clone the code repository
 
 1. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
 
@@ -27,7 +28,7 @@ sudo apt-get install g++
    sudo apt-get install <PACKAGE NAME>
    ```
 
-## Install wxWidgets-3.1.0
+## 2. Install wxWidgets-3.1.0
 
 1. Download wxWidgets-3.1.0 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
@@ -77,6 +78,6 @@ If the build was successful, you should see:
 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
 ```
 
-## Install LK
+## 3. Install LK
 
 1. For LK go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
