@@ -11,16 +11,16 @@ sudo apt-get install git
 sudo apt-get install g++
 ```
 
-## Clone the SAM code repositories
+## Clone the code repository
 
-1. The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
+1. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
 
 	```
 	cd sam_dev
-	for repo in lk wex ssc sam ; do git clone https://github.com/nrel/$repo ; done
+	git clone https://github.com/nrel/lk
 	```
 
-	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
+**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into a directory named ```lk```, so that the makefile can find them.
 
 2. The following packages are required and can be downloaded from ```apt-get```: ```build_essential```, ```libgtk2.0-dev```, ```libgl1-mesa-dev```, ```mesa-common-dev```, ```freeglut3-dev```, and  ```libcurl4-openssl-dev```.
    ```
