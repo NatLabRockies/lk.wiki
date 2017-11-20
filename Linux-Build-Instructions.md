@@ -77,18 +77,6 @@ If the build was successful, you should see:
 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
 ```
 
-## Install LK, WEX, SSC, then SAM
+## Install LK
 
-1. For LK, WEX and SSC, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
-
-2. For SAM, go to the `build_linux` folder, and then type:
-
-```
-make
-make package
-```
-You will be prompted for an installation folder at the end of the `make package` process.
-
-## Test the Build
-
-To test the build, go to the installation folder, and type `./SAM`. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
+1. For LK go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
