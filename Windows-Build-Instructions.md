@@ -1,28 +1,22 @@
 # SAM Build Instructions for Windows
 
-### 1. Install Visual Studio Express 2013 for Windows Desktop with Update 5
+### 1. Install Visual Studio Community 2017 
 
-These instructions are for building SAM with **Microsoft Visual Studio 2013 Express for Windows Desktop with Update 5** (VS 2013 Express), which is an older version of Microsoft's free integrated development environment (IDE). Using this version of Visual Studio will ensure that all of SAM's components build correctly. 
+If you do not have VS 2017 Community installed on your computer, you can download it from [[https://www.visualstudio.com/downloads/]]. 
 
-**Note.** We are in the process of making the changes necessary for SAM to build in the latest version of Visual Studio Community, and will revise these instructions when that work is complete.
+### 2. Build wxWidgets 3.1.1
 
-If you have a different version of Visual Studio installed on your computer, you can install and run VS 2013 Express side-by-side with the other version.
+SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]].
 
-If you do not have VS 2013 Express installed on your computer, you can download it from the list of older versions at [[https://www.visualstudio.com/downloads/]]. Scroll to the bottom of the page and follow the link to older versions. The download requires a free Microsoft account with Visual Studio Dev Essentials. This [direct link](https://my.visualstudio.com/Downloads?q=visual%20studio%202013&wt.mc_id=o~msft~vscom~older-downloads) worked as of July 2017.
+1. Start VS 2017 Community Edition.
 
-### 2. Build wxWidgets 3.1.0
+2. Open the `build/msw/wx_vc15.sln` Visual Studio Solution file in the folder where you extracted the wxWidgets 3.1.1 files. There are project files for other versions of Visual Studio, so be sure to open the `vc15` file.
 
-SAM's user interface uses wxWidgets 3.1.0. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.0 from [[https://www.wxwidgets.org/downloads/]].
-
-1. Start VS 2013 Express.
-
-2. Open the `build/msw/wx_vc12.sln` Visual Studio Solution file in the folder where you extracted the wxWidgets 3.1.0 files. There are project files for other versions of Visual Studio, so be sure to open the `vc12` file.
-
-3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2013 Express toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the BUILD menu.
+3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2017 toolbar, choose the configuration and platform, and then either press the F6 key, or choose **Build Solution** from the BUILD menu.
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
 
-If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.0/build/msw` folder, each containing a handful of `.pch` files:
+If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.1/build/msw` folder, each containing a handful of `.pch` files:
 
 ```
 vc_mswu (release win32)
@@ -36,11 +30,11 @@ SAM's repositories do or eventually will all contain dependencies on the Google 
 
 1. Clone Google Test: ```git clone https://github.com/google/googletest.git```
 
-2. Start VS 2013 Express.
+2. Start VS 2017 Communuty.
 
 3. Open the `googletest/googletest/msvc/2010/gtest-md.sln` Visual Studio Solution file from the folder where you cloned Google Test. Accept any upgrades that Visual Studio does to the project.
 
-3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2013 Express toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the BUILD menu.
+3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2017 toolbar, choose the configuration and platform, and then either press the F6 key, or choose **Build Solution** from the BUILD menu.
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
 
@@ -81,7 +75,7 @@ Environment variables store values for programs and processes on your computer. 
 <th>Name</th><th>Value (Folder Path)</th>
 </tr>
 <tr>
-<td>WXMSW3</td><td>wxWidgets 3.1.0</td>
+<td>WXMSW3</td><td>wxWidgets 3.1.1</td>
 </tr><tr>
 <td>GTEST</td><td>googletest/googletest (look for folder with LICENSE file)</td>
 </tr><tr>
@@ -109,8 +103,8 @@ Environment variables store values for programs and processes on your computer. 
 If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named `set_env.bat` in the `F:\SAM_dev` folder that contains:
 
 ```
-REM wxWidgets-3.1.0 installation folder
-setx WXMSW3 C:\wxWidgets-3.1.0
+REM wxWidgets-3.1.1 installation folder
+setx WXMSW3 C:\wxWidgets-3.1.1
 setx GTEST C:\googletest\googletest
 
 REM LK, WEX, SSC and SAM folders
@@ -123,12 +117,12 @@ Then from a Command window, navigate to the `F:\SAM_dev` folder, type `set_env` 
 
 ### 6. Build the projects
 
-For each of the four projects, use VS 2013 Express to open the solution file (.sln) and build Debug and Release configurations for both 32-bit and 64-bit platforms (or for a single configuration and platform to save time) as you did for wxWidgets. Build the projects in the following order:
+For each of the four projects, use VS 2017 Community to open the solution file (.sln) and build Debug and Release configurations for both 32-bit and 64-bit platforms (or for a single configuration and platform to save time) as you did for wxWidgets. Build the projects in the following order:
 
-1. `.../SAM_dev/lk/build_vc2013/lkvc13wx3.sln`
-2. `.../SAM_dev/wex/build_vc2013/wexvc13wx3.sln`
-3. `.../SAM_dev/ssc/build_vc2013/ssc_vc2013.sln`
-4. `.../SAM_dev/sam/build_vc2013/SAMnt_vc2013.sln`
+1. `.../SAM_dev/lk/build_vs2017/lk_vc14.sln`
+2. `.../SAM_dev/wex/build_vs2017/wex_vc14.sln`
+3. `.../SAM_dev/ssc/build_vs2017/ssc_vs2017.sln`
+4. `.../SAM_dev/sam/build_vs2017/SAMnt_vs2017.sln`
 
 The build order is important because of dependencies between the projects, and because the SAM build process copies `libcurl` library files from the WEX folder to the SAM folder.
 
@@ -136,7 +130,7 @@ If you make changes to a project and are rebuilding it to compile your code, you
 
 **Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SAM, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, then you will need to go back and build a debug/win32 version of wxWidgets.
 
-#### Step-by-step instructions for building SAM in VS 2013
+#### Step-by-step instructions for building SAM in VS 2017
 
 1. On the **File** menu, click **Open Project** to open the `.sln` file for the LK project.
 
@@ -149,8 +143,6 @@ If you make changes to a project and are rebuilding it to compile your code, you
 5. When the build is complete, repeat Steps 2-4 to build Debug and Release configurations for the Win32 and x64 platforms, or skip this step if you are making a single build.
 
 6. Close the solution, and open the next one (WEX, SSC, SAM), and repeat Steps 1-5 until you have build all four projects.
-
-[[/images/vs_2013_console.png|Screenshot of VS 2013 console]]
 
 ### 6. Test the build
 
