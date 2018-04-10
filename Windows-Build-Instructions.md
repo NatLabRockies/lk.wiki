@@ -136,7 +136,7 @@ If you make changes to a project and are rebuilding it to compile your code, you
 
 2. In the toolbar at the top of the Window, choose **Debug** and **Win32** to build the Debug configuration for the 32-bit platform. If you are building a single configuration and platform to save time, choose the Release configuation for your platform (Win32 or x64).
 
-3. On the **Build** menu, click **Build**, or press the F7 key.
+3. On the **Build** menu, click **Build**, or press the F6 key.
 
 4. The console at the bottom of the window will show you the status of the build. When the build finishes, you should see a message like "Build: 2 succeeded, 0 failed, 0 skipped." You can ignore warnings. Errors will prevent the build from succeeding.
 
