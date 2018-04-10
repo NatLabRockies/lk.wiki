@@ -16,7 +16,7 @@ The SAM project depends on wxWidgets libraries, which you can build in any direc
 The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. If you already have a directory for your projects, you can use it, or you can create a new one specifically for SAM. These instructions use the following directory structure as an example:
 
 ```
-.../sam_dev/wxWidgets-3.1.0
+.../sam_dev/wxWidgets-3.1.1
 .../sam_dev/lk
 .../sam_dev/wex
 .../sam_dev/ssc
@@ -27,10 +27,10 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 ## Get the code repositories
 
-1. Download the wxWidgets 3.1.0 source code for Linux, OS X, etc. from  https://www.wxwidgets.org/downloads/. The code repository is available in several zip formats. These instructions explain how to unzip the following file:
+1. Download the wxWidgets 3.1.1 source code for Linux, OS X, etc. from  https://www.wxwidgets.org/downloads/. The code repository is available in several zip formats. These instructions explain how to unzip the following file:
 
 	```
-	wxWidgets-3.1.0.tar.bz2
+	wxWidgets-3.1.1.tar.bz2
 	```
 
 2. Clone the SAM code repositories:
@@ -47,18 +47,18 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
 
-## Install wxWidgets 3.1.0
+## Install wxWidgets 3.1.1
 
-1. Create a wxWidgets-3.1.0 directory, and extract the compressed file and tarball into it:
+1. Create a wxWidgets-3.1.1 directory, and extract the compressed file and tarball into it:
 
 	```  
-	bunzip2 –d wxWidgets-3.1.0.tar.bz2
-	tar xvf wxWidgets-3.1.0.tar
+	bunzip2 –d wxWidgets-3.1.1.tar.bz2
+	tar xvf wxWidgets-3.1.1.tar
 	```
 
 	**Note:** You may be able to use ```tar xvjf``` without first running ```bunzip2``` according to [this article on thegeekstuff]( http://www.thegeekstuff.com/2010/04/unix-tar-command-examples). 
 
-	You should now have a directory named ```wxWidgets-3.1.0``` that contains several files and directories:
+	You should now have a directory named ```wxWidgets-3.1.1``` that contains several files and directories:
 
 	<img src="images/wxwidgets_folder.png">
 
@@ -71,7 +71,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 	This ```cat``` command reads the following command from the file and sends it to the shell to be interpreted to save you some typing:
 
 	```
-	./configure –prefix=$HOME/local/wx-3.1.0 --enable-stl=yes --enable-debug=no
+	./configure –prefix=$HOME/local/wx-3.1.1 --enable-stl=yes --enable-debug=no
 	--enable-shared=no --with-cocoa --enable-macosx_arch=x86_64 --enable-unicode
 	--enable-webview --with-cxx=11 --with-macosx-version-min=10.9  --with-libjpeg=builtin
 	--with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin
@@ -81,7 +81,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 
 	**Note:** The ```--disable-qtkit``` and ```--disable-mediactrl``` parameters are from the workarounds discussed in [this wxWidgets issues ticket](trac.wxwidgets.org/ticket/17639).
 
-5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```/Users/<user>/local/wx-3.1.0```:
+5. Type the following ```make``` commands to install wxWidgets. The makefile will install wxWidgets in ```/Users/<user>/local/wx-3.1.1```:
 
 	```
 	make
@@ -97,7 +97,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 6. Create a symbolic link to the wxWidgets installation directory.
 
 	```
-	ln -s /Users/<USER>/local/wx-3.1.0/bin/wx-config /Users/<USER>/local/bin/wx-config-3
+	ln -s /Users/<USER>/local/wx-3.1.1/bin/wx-config /Users/<USER>/local/bin/wx-config-3
 	```
 	
 7. 	Change the PATH environment variable to include the ```local/bin``` directory. To add it permanently, edit the ```.profile``` file in the home directory.
@@ -115,7 +115,7 @@ The ```lk```, ```wex```, ```ssc```, and ```sam``` directories should all be in o
 	If the installation was successful, you should see:
 
 	```
-	-I/Users/<USER>/local/wx-3.1.0/lib/wx/include/osx_cocoa-unicode-static-3.1 -I/Users/<USER>/local/wx-3.1.0/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__
+	-I/Users/<USER>/local/wx-3.1.1/lib/wx/include/osx_cocoa-unicode-static-3.1 -I/Users/<USER>/local/wx-3.1.1/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXMAC__ -D__WXOSX__ -D__WXOSX_COCOA__
 	```
 
 ## Build LK, WEX, SSC, and SAM Projects
