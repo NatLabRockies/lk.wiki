@@ -28,37 +28,37 @@ sudo apt-get install g++
    sudo apt-get install <PACKAGE NAME>
    ```
 
-## 2. Install wxWidgets-3.1.0
+## 2. Install wxWidgets-3.1.1
 
-1. Download wxWidgets-3.1.0 (https://www.wxwidgets.org/downloads/) source code for Linux.
+1. Download wxWidgets-3.1.1 (https://www.wxwidgets.org/downloads/) source code for Linux.
 
-2. From a terminal, unzip the file to a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.0`:
+2. From a terminal, unzip the file to a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.1`:
 
     ```
-    bunzip2 -d wxWidgets-3.1.0.tar.bz2
-    tar xvf wxWidgets-3.1.0.tar
+    bunzip2 -d wxWidgets-3.1.1.tar.bz2
+    tar xvf wxWidgets-3.1.1.tar
     ```
 
 3. Create a new folder in the wxWidgets folder you created in Step 2 so that each build can be installed to a different folder (remember to change `/path/to` to the actual path):
 
     ```
-    cd /path/to/wxWidgets-3.1.0
+    cd /path/to/wxWidgets-3.1.1
     mkdir release-build
     cd release-build
     ```
 
-4. Call ```../configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.0.linux64``` (again, remember to change `/path/to` to the path to your wxWidgets-3.1.0 folder):
+4. Call ```../configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.1.linux64``` (again, remember to change `/path/to` to the path to your wxWidgets-3.1.1 folder):
 
     ```
     #export CXXFLAGS=-std=c++11 $(CFLAGS) $(CXXFLAGS)
     #export OBJCXXFLAGS=-std=c++11 $(OBJCXXFLAGS)
     #export LDFLAGS=-std=c++11 $(LDFLAGS)
-    ../configure --prefix=/path/to/wxWidgets-3.1.0/release-build --enable-shared=no --enable-stl=yes --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11
+    ../configure --prefix=/path/to/wxWidgets-3.1.1/release-build --enable-shared=no --enable-stl=yes --enable-debug=no --with-gtk=2 --with-libjpeg=builtin --with-libpng=builtin --with-regex=builtin --with-libtiff=builtin --with-zlib=builtin --with-expat=builtin --without-libjbig --without-liblzma --without-gtkprint --with-libnotify=no --with-libmspack=no --with-gnomevfs=no --with-opengl=yes --with-sdl=no --with-cxx=11
     ```
 
 5. Once configure is done, call ```make```.
 
-6. Look for `wx-config` in `/path/to/wxWidgets-3.1.0/release-build/bin` and make a note of the complete path.
+6. Look for `wx-config` in `/path/to/wxWidgets-3.1.1/release-build/bin` and make a note of the complete path.
 
 7. Create a `wx-config-3` symbolic link pointing to the path you found in Step 6 so that the makefiles can find the correct wxWidgets version to run:
 
@@ -75,7 +75,7 @@ wx-config-3 --cflags
 If the build was successful, you should see: 
 
 ```
--I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
+-I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.1/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
 ```
 
 ## 3. Install LK
